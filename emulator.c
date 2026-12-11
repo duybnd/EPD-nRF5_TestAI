@@ -176,7 +176,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) 
             DeleteObject(borderPen);
 
             // Display current mode at the top of the bitmap
-            const wchar_t* modeText = (g_display_mode == MODE_CLOCK) ? L"时钟模式" : L"日历模式";
+            const wchar_t* modeText = (g_display_mode == MODE_CLOCK) ? L"Chế độ đồng hồ" : L"Chế độ lịch";
             int modeTextY = drawY - 20;  // Above the bitmap
             SetTextColor(hdc, RGB(50, 50, 50));
             SetBkMode(hdc, TRANSPARENT);
@@ -194,7 +194,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) 
             TextOutW(hdc, modeCenteredX, modeTextY, modeText, wcslen(modeText));
 
             // Draw help text below the bitmap
-            const wchar_t helpText[] = L"空格 - 切换模式 | R - 切换颜色 | W - 星期起点 | 方向键 - 调整日期/月份";
+            const wchar_t helpText[] = L"Phím cách - Chuyển chế độ | R - Đổi màu | W - Điểm bắt đầu tuần | Mũi tên - Điều chỉnh ngày/tháng";
             int helpTextY = drawY + BITMAP_HEIGHT * scale + 5;
             SetTextColor(hdc, RGB(80, 80, 80));
 
@@ -323,7 +323,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     }
 
     // Create the window
-    g_hwnd = CreateWindowW(L"Emurator", L"模拟器", WS_POPUPWINDOW | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
+    g_hwnd = CreateWindowW(L"Emurator", L"Trình mô phỏng", WS_POPUPWINDOW | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                            CW_USEDEFAULT, CW_USEDEFAULT, WINDOW_WIDTH, WINDOW_HEIGHT, NULL, NULL, hInstance, NULL);
 
     if (!g_hwnd) {
