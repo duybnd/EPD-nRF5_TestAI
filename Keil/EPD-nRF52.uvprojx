@@ -410,6 +410,41 @@
               <FilePath>..\EPD\EPD_monotonic_clock.c</FilePath>
             </File>
             <File>
+              <FileName>EPD_protocol.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_protocol.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_lifecycle.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_lifecycle.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_telemetry.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_telemetry.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_packbits.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_packbits.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_status.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_status.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_external_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_external_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>EPD_external_store.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_external_store.c</FilePath>
+            </File>
+            <File>
               <FileName>EPD_driver.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\EPD\EPD_driver.c</FilePath>

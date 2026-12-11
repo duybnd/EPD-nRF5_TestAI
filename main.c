@@ -38,6 +38,9 @@
 #include "app_timer.h"
 #include "main.h"
 #include "EPD_monotonic_clock.h"
+#include "EPD_telemetry.h"
+#include "EPD_status.h"
+#include "EPD_external_store.h"
 #include "nrf_drv_gpiote.h"
 #include "nrf_drv_wdt.h"
 #include "nrf_log.h"
@@ -271,6 +274,7 @@ static void application_timers_start(void) {
  * @note This function will not return.
  */
 void sleep_mode_enter(void) {
+    epd_telemetry_sleep_entered();
     NRF_LOG_DEBUG("Entering deep sleep mode\n");
     NRF_LOG_FINAL_FLUSH();
     nrf_delay_ms(100);
@@ -443,6 +447,8 @@ static void on_ble_evt(ble_evt_t* p_ble_evt) {
         case BLE_GAP_EVT_CONNECTED:
             NRF_LOG_INFO("CONNECTED\n");
             m_conn_handle = p_ble_evt->evt.gap_evt.conn_handle;
+            epd_telemetry_connection_started();
+            epd_status_trigger(EPD_STATUS_SCENE_CONNECTED);
             break;
 
         case BLE_GAP_EVT_DISCONNECTED:
@@ -686,6 +692,7 @@ static void power_management_init(void) {
  */
 static void idle_state_handle(void) {
     app_feed_wdt();
+    epd_telemetry_radio_maintenance();
 
     if (NRF_LOG_PROCESS() == false) nrf_pwr_mgmt_run();
 }
@@ -735,11 +742,19 @@ int main(void) {
     services_init();
     advertising_init();
     conn_params_init();
+#if defined(EPD_BOARD_NRF52811_AESL)
+    (void)epd_external_store_init();
+#endif
 
     NRF_LOG_DEBUG("start..\n");
 
     // Start execution.
     application_timers_start();
+    epd_telemetry_init(
+        EPD_TELEMETRY_CONNECTION_SESSIONS |
+            EPD_TELEMETRY_RADIO_MAINTENANCE |
+            EPD_TELEMETRY_SLEEP_ENTRIES,
+        app_uptime_ms());
 
     advertising_start();
 

@@ -22,6 +22,7 @@
 #include "nrf_log.h"
 #include "nrf_pwr_mgmt.h"
 #include "sdk_macros.h"
+#include "EPD_status.h"
 
 #if defined(S112)
 #define EPD_CFG_52811 {0x14, 0x13, 0x06, 0x05, 0x04, 0x03, 0x02, 0x02, 0xFF, 0x12, 0x07}
@@ -183,6 +184,7 @@ static void epd_service_on_write(ble_epd_t* p_epd, uint8_t* p_data, uint16_t len
         case EPD_CMD_REFRESH:
             epd_update_display_mode(p_epd, MODE_PICTURE);
             if (p_epd->epd) p_epd->epd->drv->refresh(p_epd->epd);
+            epd_status_trigger(EPD_STATUS_SCENE_REFRESH);
             break;
 
         case EPD_CMD_SLEEP:
@@ -212,6 +214,9 @@ static void epd_service_on_write(ble_epd_t* p_epd, uint8_t* p_data, uint16_t len
 
         case EPD_CMD_WRITE_IMAGE: {
             if (length < 3) return;
+            if ((p_data[1] & 0x02) != 0) {
+                epd_status_trigger(EPD_STATUS_SCENE_TRANSFER);
+            }
 
             // BIT 0: black/red, BIT 1: begin, BIT 2: rle
             bool black = (p_data[1] & 0x01) == 0;
