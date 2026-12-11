@@ -405,6 +405,11 @@
               <FilePath>..\EPD\EPD_config.c</FilePath>
             </File>
             <File>
+              <FileName>EPD_monotonic_clock.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\EPD\EPD_monotonic_clock.c</FilePath>
+            </File>
+            <File>
               <FileName>EPD_driver.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\EPD\EPD_driver.c</FilePath>

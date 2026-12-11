@@ -190,7 +190,7 @@ static void epd_service_on_write(ble_epd_t* p_epd, uint8_t* p_data, uint16_t len
             break;
 
         case EPD_CMD_SET_TIME: {
-            if (length < 5) return;
+            if (length < 5 || length > 7) return;
 
             NRF_LOG_DEBUG("time: %02x %02x %02x %02x\n", p_data[1], p_data[2], p_data[3], p_data[4]);
             if (length > 5) NRF_LOG_DEBUG("timezone: %d\n", (int8_t)p_data[5]);
@@ -236,8 +236,8 @@ static void epd_service_on_write(ble_epd_t* p_epd, uint8_t* p_data, uint16_t len
         } break;
 
         case EPD_CMD_SET_CONFIG:
-            if (length < 2) return;
-            memcpy(&p_epd->config, &p_data[1], (length - 1 > EPD_CONFIG_SIZE) ? EPD_CONFIG_SIZE : length - 1);
+            if (length != EPD_CONFIG_SIZE + 1u) return;
+            memcpy(&p_epd->config, &p_data[1], EPD_CONFIG_SIZE);
             epd_config_write(&p_epd->config);
             break;
 
